@@ -9,6 +9,7 @@ import Demo from './views/Demo';
 import Login from './views/Login';
 import {UserProvider} from './contexts/UserContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import Modify from './views/Modify';
 
 // TODO: Suojaa kaikki tarvittavat reitit (Protected Routes)
 
@@ -31,6 +32,7 @@ const App = () => {
             <Route path="/single" element={<Single />} />
             <Route path="/login" element={<Login />} />
             <Route path="/demo" element={<Demo />} />
+            <Route path="/modify" element={<Modify />} />
           </Route>
         </Routes>
       </UserProvider>
