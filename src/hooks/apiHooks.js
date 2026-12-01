@@ -172,4 +172,50 @@ const useFile = () => {
   return {postFile};
 };
 
-export {useMedia, useUser, useAuthentication, useFile};
+function useLike() {
+  async function postLike(mediaId, token) {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify({media_id: mediaId}),
+    };
+
+    return await fetchData(MEDIA_API + '/likes', fetchOptions);
+  }
+
+  async function deleteLike(likeId, token) {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return await fetchData(MEDIA_API + '/likes/' + likeId, fetchOptions);
+  }
+
+  async function getLikeCountByMediaId(mediaId) {
+    return await fetchData(MEDIA_API + '/likes/count/' + mediaId);
+  }
+
+  async function getLikeByUser(mediaId, token) {
+    const fetchOptions = {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return await fetchData(
+      MEDIA_API + '/likes/bymedia/user/' + mediaId,
+      fetchOptions,
+    );
+  }
+
+  return {postLike, deleteLike, getLikeCountByMediaId, getLikeByUser};
+}
+
+export {useMedia, useUser, useAuthentication, useFile, useLike};

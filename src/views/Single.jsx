@@ -1,6 +1,7 @@
 import {useLocation, useNavigate} from 'react-router';
 import {useUser} from '../hooks/apiHooks';
 import {useState} from 'react';
+import Likes from '../components/Likes';
 
 const Single = () => {
   //const {state} = useLocation();
@@ -34,6 +35,8 @@ const Single = () => {
         </video>
       )}
       <p>{item.description}</p>
+
+      <Likes media_id={item.media_id} />
 
       <h4
         onClick={() => {
