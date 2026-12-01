@@ -9,7 +9,7 @@ const MediaRow = ({item, setItem}) => {
   const navigate = useNavigate();
 
   const isOwner = Number(user?.user_id) === Number(item.user_id);
-  const isAdmin = user?.role === 'admin';
+  const isAdmin = user?.level_name === 'admin';
   const canManage = user && (isOwner || isAdmin);
 
   async function handleDelete(event) {
