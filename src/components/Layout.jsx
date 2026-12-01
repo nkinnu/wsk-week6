@@ -12,28 +12,53 @@ const Layout = () => {
   return (
     <>
       <header>
-        <h1>My super media app</h1>
+        <h1 className="text-3xl font-bold my-4">My media app</h1>
         <nav>
           <div>Hei {user?.username ?? 'vierailija'}!</div>
-          <ul>
+          <ul className="overflow-hidden bg-neutral-700 flex justify-end">
             <li>
-              <Link to="/">Home</Link>
+              <Link
+                className="block text-white text-center p-4 no-underline hover:bg-neutral-900"
+                to="/"
+              >
+                Home
+              </Link>
             </li>
             <li>
-              <Link to="/demo">Demo</Link>
+              <Link
+                className="block text-white text-center p-4 no-underline hover:bg-neutral-900"
+                to="/demo"
+              >
+                Demo
+              </Link>
             </li>
             {user ? (
               <>
                 <li>
-                  <Link to="/profile">Profile</Link>
+                  <Link
+                    className="block text-white text-center p-4 no-underline hover:bg-neutral-900"
+                    to="/profile"
+                  >
+                    Profile
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/upload">Upload</Link>
+                  <Link
+                    className="block text-white text-center p-4 no-underline hover:bg-neutral-900"
+                    to="/upload"
+                  >
+                    Upload
+                  </Link>
                 </li>
               </>
             ) : (
               <li>
-                <Link to="/login">Login</Link>
+                <Link
+                  className="block text-white text-center p-4 no-underline hover:bg-neutral-900"
+                  to="/login"
+                >
+                  Login
+                </Link>
               </li>
             )}
           </ul>
@@ -43,7 +68,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <footer>
-        <p>&copy; teacher 2026</p>
+        <p className="my-4">&copy; 2026</p>
       </footer>
     </>
   );
